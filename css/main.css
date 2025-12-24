@@ -1,0 +1,769 @@
+/* ==========================================================================
+   Gnome Throw - Main Stylesheet
+   ========================================================================== */
+
+/* CSS Variables - Color Palette from PRD */
+:root {
+    /* Primary Colors */
+    --sky-blue: #87CEEB;
+    --grass-green: #7EC850;
+    --warm-yellow: #FFD93D;
+    --soft-red: #FF6B6B;
+
+    /* Secondary Colors */
+    --cloud-white: #F0F0F0;
+    --earth-brown: #8B7355;
+    --stone-gray: #A8A8A8;
+
+    /* UI Colors */
+    --background: #FAFAFA;
+    --text: #333333;
+    --accent: #FF6B6B;
+    --success: #7EC850;
+
+    /* Typography */
+    --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-size-base: 16px;
+    --font-size-large: 20px;
+    --font-size-small: 12px;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    color: var(--text);
+    background-color: var(--background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    touch-action: none; /* Prevent pull-to-refresh and other gestures */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Screen Reader Only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   Loading Screen
+   ========================================================================== */
+
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, var(--sky-blue) 0%, var(--warm-yellow) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+.loading-content {
+    text-align: center;
+    color: white;
+}
+
+.loading-content h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-lg);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto var(--spacing-md);
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* ==========================================================================
+   Screen Container
+   ========================================================================== */
+
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+/* ==========================================================================
+   Main Menu
+   ========================================================================== */
+
+#main-menu {
+    background: linear-gradient(180deg, var(--sky-blue) 0%, var(--warm-yellow) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-container {
+    text-align: center;
+    padding: var(--spacing-lg);
+    max-width: 500px;
+    width: 100%;
+}
+
+.game-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: white;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+    margin-bottom: var(--spacing-md);
+}
+
+.gnome-illustration {
+    font-size: 5rem;
+    margin: var(--spacing-lg) 0;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.menu-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    margin: var(--spacing-md) 0;
+}
+
+.high-score-display {
+    display: flex;
+    justify-content: space-around;
+    margin-top: var(--spacing-xl);
+    font-size: 0.9rem;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.8);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-md);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex: 1;
+    min-width: 120px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--soft-red), #ff5252);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #ff5252, var(--soft-red));
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--grass-green), #6ab83f);
+    color: white;
+}
+
+.btn-tertiary {
+    background: linear-gradient(135deg, var(--stone-gray), #999999);
+    color: white;
+}
+
+.btn-large {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: 1.5rem;
+    width: 100%;
+}
+
+/* ==========================================================================
+   Game Screen
+   ========================================================================== */
+
+#game-screen {
+    background: linear-gradient(180deg, var(--sky-blue) 0%, #b8e6f5 50%, var(--grass-green) 100%);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* HUD */
+.hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-md);
+    z-index: 100;
+    pointer-events: none;
+}
+
+.hud-left, .hud-right {
+    background: rgba(255, 255, 255, 0.9);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.wind-indicator {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+#wind-direction {
+    font-size: 1.2rem;
+    color: var(--accent);
+}
+
+.score-display {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text);
+}
+
+.score-display strong {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+/* Canvas Container */
+main {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 80px); /* Account for HUD height */
+    flex: 1;
+}
+
+/* Canvas */
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+/* Launch Controls */
+.launch-controls {
+    position: absolute;
+    bottom: var(--spacing-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.power-meter-container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.power-meter {
+    width: 300px;
+    height: 30px;
+    background: var(--cloud-white);
+    border: 2px solid var(--stone-gray);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    position: relative;
+}
+
+.power-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--grass-green), var(--warm-yellow), var(--soft-red));
+    transition: width 0.05s linear;
+}
+
+.power-text {
+    margin-top: var(--spacing-xs);
+    font-weight: 600;
+    color: var(--text);
+}
+
+.angle-display {
+    background: rgba(255, 255, 255, 0.9);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* ==========================================================================
+   Results Screen
+   ========================================================================== */
+
+#results-screen {
+    background: linear-gradient(180deg, var(--warm-yellow) 0%, var(--sky-blue) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.results-container {
+    text-align: center;
+    padding: var(--spacing-lg);
+    max-width: 500px;
+    width: 100%;
+}
+
+.new-record-banner {
+    background: linear-gradient(135deg, gold, #ffed4e);
+    color: var(--text);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-lg);
+    animation: pulse 0.5s ease-in-out 3;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.new-record-banner h2 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.results-stats {
+    background: white;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    box-shadow: var(--shadow-md);
+}
+
+.results-stats h3 {
+    margin: var(--spacing-sm) 0;
+    font-size: 1.5rem;
+}
+
+.bonuses-container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    text-align: left;
+}
+
+.bonuses-container h4 {
+    margin-bottom: var(--spacing-sm);
+}
+
+#bonuses-list {
+    list-style: none;
+    padding: 0;
+}
+
+#bonuses-list li {
+    padding: var(--spacing-xs) 0;
+    color: var(--success);
+    font-weight: 600;
+}
+
+.previous-best {
+    color: var(--text);
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+.results-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+/* ==========================================================================
+   Modals
+   ========================================================================== */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--stone-gray);
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: var(--accent);
+}
+
+.modal h2 {
+    margin-bottom: var(--spacing-lg);
+    color: var(--text);
+}
+
+/* Settings */
+.settings-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.settings-section h3 {
+    margin-bottom: var(--spacing-md);
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+.settings-section label {
+    display: block;
+    margin-bottom: var(--spacing-md);
+    font-weight: 500;
+}
+
+.settings-section input[type="range"] {
+    width: 100%;
+    margin: var(--spacing-sm) 0;
+}
+
+.settings-section input[type="checkbox"] {
+    margin-right: var(--spacing-sm);
+}
+
+/* Upgrades */
+.player-points {
+    background: var(--warm-yellow);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-lg);
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.upgrades-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.upgrade-item {
+    background: var(--background);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid transparent;
+    transition: border-color var(--transition-fast);
+}
+
+.upgrade-item:hover {
+    border-color: var(--accent);
+}
+
+.upgrade-info h4 {
+    margin-bottom: var(--spacing-xs);
+}
+
+.upgrade-info .upgrade-tier {
+    color: var(--stone-gray);
+    font-size: 0.9rem;
+}
+
+.upgrade-cost {
+    font-weight: 600;
+    color: var(--accent);
+}
+
+/* Achievements */
+.achievements-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.achievement-item {
+    background: var(--background);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    text-align: center;
+    border: 2px solid var(--stone-gray);
+}
+
+.achievement-item.unlocked {
+    border-color: var(--success);
+    background: rgba(126, 200, 80, 0.1);
+}
+
+.achievement-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.achievement-item.unlocked .achievement-icon {
+    filter: grayscale(0);
+}
+
+.achievement-item:not(.unlocked) .achievement-icon {
+    filter: grayscale(100%);
+    opacity: 0.5;
+}
+
+/* Help Content */
+.help-content {
+    text-align: left;
+}
+
+.help-content h3 {
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+    color: var(--accent);
+}
+
+.help-content p, .help-content ul {
+    margin-bottom: var(--spacing-md);
+}
+
+.help-content ul {
+    padding-left: var(--spacing-lg);
+}
+
+.help-content kbd {
+    background: var(--cloud-white);
+    border: 1px solid var(--stone-gray);
+    border-radius: var(--radius-sm);
+    padding: 2px 6px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Achievement Toast Notification
+   ========================================================================== */
+
+.achievement-toast {
+    position: fixed;
+    top: var(--spacing-lg);
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: linear-gradient(135deg, var(--warm-yellow), gold);
+    color: var(--text);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    z-index: 2000;
+    animation: slideDown 0.5s ease forwards;
+}
+
+.achievement-toast.hide {
+    animation: slideUp 0.5s ease forwards;
+}
+
+@keyframes slideDown {
+    to {
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    to {
+        transform: translateX(-50%) translateY(-100px);
+    }
+}
+
+.achievement-content h3 {
+    margin: 0 0 var(--spacing-xs) 0;
+    font-size: 1.2rem;
+}
+
+.achievement-content p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* ==========================================================================
+   Tutorial Overlay
+   ========================================================================== */
+
+.tutorial-content {
+    text-align: center;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tutorial-step {
+    display: none;
+}
+
+.tutorial-step.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.tutorial-step h2 {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+.tutorial-step p {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-xl);
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+.hidden {
+    display: none !important;
+}
+
+.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-success {
+    color: var(--success);
+}
+
+.text-accent {
+    color: var(--accent);
+}

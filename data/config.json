@@ -1,0 +1,196 @@
+{
+  "version": "1.0.0",
+  "physics": {
+    "gravity": 9.8,
+    "airResistance": 0.005,
+    "maxVelocity": 100,
+    "baseElasticity": 0.6,
+    "baseFriction": 0.98
+  },
+  "gameplay": {
+    "minLaunchAngle": -45,
+    "maxLaunchAngle": 85,
+    "maxPower": 100,
+    "powerToVelocity": 1.0,
+    "windChangeInterval": 3,
+    "maxWindStrength": 30
+  },
+  "scoring": {
+    "distanceMultiplier": 10,
+    "perfectLaunchBonus": 0.5,
+    "perfectLaunchPowerMin": 90,
+    "perfectLaunchPowerMax": 100,
+    "perfectLaunchAngle": 45,
+    "perfectLaunchAngleTolerance": 5,
+    "windMasterBonus": 0.25,
+    "windMasterThreshold": 20,
+    "multiBounceBonus": 0.1,
+    "multiBounceThreshold": 5,
+    "speedDemonBonus": 0.3,
+    "speedDemonThreshold": 0.5,
+    "speedDemonDuration": 5,
+    "heightBonus": 0.2,
+    "heightThreshold": 50
+  },
+  "upgrades": {
+    "power": {
+      "name": "Power Enhancement",
+      "tiers": [
+        { "level": 1, "cost": 2000, "bonus": 0.05 },
+        { "level": 2, "cost": 5000, "bonus": 0.10 },
+        { "level": 3, "cost": 10000, "bonus": 0.15 }
+      ]
+    },
+    "windResistance": {
+      "name": "Wind Resistance",
+      "tiers": [
+        { "level": 1, "cost": 2000, "reduction": 0.25 },
+        { "level": 2, "cost": 5000, "reduction": 0.50 },
+        { "level": 3, "cost": 10000, "reduction": 0.75 }
+      ]
+    },
+    "bounce": {
+      "name": "Super Bounce",
+      "tiers": [
+        { "level": 1, "cost": 1500, "bonus": 0.1 },
+        { "level": 2, "cost": 4000, "bonus": 0.2 },
+        { "level": 3, "cost": 8000, "bonus": 0.3 }
+      ]
+    },
+    "friction": {
+      "name": "Friction Reduction",
+      "tiers": [
+        { "level": 1, "cost": 1500, "reduction": 0.2 },
+        { "level": 2, "cost": 4000, "reduction": 0.4 },
+        { "level": 3, "cost": 8000, "reduction": 0.6 }
+      ]
+    },
+    "trajectory": {
+      "name": "Trajectory Helper",
+      "tiers": [
+        { "level": 1, "cost": 1000, "previewTime": 4 },
+        { "level": 2, "cost": 3000, "previewTime": 6 },
+        { "level": 3, "cost": 6000, "previewTime": 10 }
+      ]
+    }
+  },
+  "characters": [
+    {
+      "id": "gnome",
+      "name": "Garden Gnome",
+      "unlockRequirement": null,
+      "unlocked": true,
+      "elasticity": 0.6,
+      "windEffect": 1.0,
+      "weight": 1.0,
+      "description": "Balanced stats, no special abilities"
+    },
+    {
+      "id": "duck",
+      "name": "Rubber Duck",
+      "unlockRequirement": { "type": "distance", "value": 100 },
+      "unlocked": false,
+      "elasticity": 0.8,
+      "windEffect": 1.0,
+      "weight": 0.8,
+      "description": "Higher bounce, lower max distance"
+    },
+    {
+      "id": "ball",
+      "name": "Bowling Ball",
+      "unlockRequirement": { "type": "bounces", "value": 10 },
+      "unlocked": false,
+      "elasticity": 0.4,
+      "windEffect": 0.5,
+      "weight": 2.0,
+      "description": "Heavier, less affected by wind"
+    },
+    {
+      "id": "balloon",
+      "name": "Balloon Gnome",
+      "unlockRequirement": { "type": "height", "value": 75 },
+      "unlocked": false,
+      "elasticity": 0.3,
+      "windEffect": 2.0,
+      "weight": 0.3,
+      "description": "Floats longer, more wind effect"
+    },
+    {
+      "id": "rocket",
+      "name": "Rocket Gnome",
+      "unlockRequirement": { "type": "score", "value": 10000 },
+      "unlocked": false,
+      "elasticity": 0.6,
+      "windEffect": 1.0,
+      "weight": 1.0,
+      "special": "midair_boost",
+      "description": "Mid-air rocket boost at apex"
+    },
+    {
+      "id": "beach",
+      "name": "Beach Ball",
+      "unlockRequirement": { "type": "throws", "value": 50 },
+      "unlocked": false,
+      "elasticity": 0.9,
+      "windEffect": 1.5,
+      "weight": 0.5,
+      "description": "Extreme bounce, unpredictable"
+    },
+    {
+      "id": "golden",
+      "name": "Golden Gnome",
+      "unlockRequirement": { "type": "allAchievements", "value": true },
+      "unlocked": false,
+      "elasticity": 0.6,
+      "windEffect": 1.0,
+      "weight": 1.0,
+      "pointsMultiplier": 2.0,
+      "description": "2x point multiplier"
+    }
+  ],
+  "achievements": [
+    { "id": "first_50", "name": "First Flight", "description": "Reach 50m", "type": "distance", "value": 50, "icon": "✈️" },
+    { "id": "century", "name": "Century Club", "description": "Reach 100m", "type": "distance", "value": 100, "icon": "💯" },
+    { "id": "long_shot", "name": "Long Shot", "description": "Reach 200m", "type": "distance", "value": 200, "icon": "🎯" },
+    { "id": "legendary", "name": "Legendary Throw", "description": "Reach 300m", "type": "distance", "value": 300, "icon": "🏆" },
+    { "id": "impossible", "name": "Impossible Distance", "description": "Reach 500m", "type": "distance", "value": 500, "icon": "🌟" },
+    { "id": "bounce_master", "name": "Bounce Master", "description": "Get 15 bounces in single throw", "type": "bounces", "value": 15, "icon": "⚡" },
+    { "id": "against_odds", "name": "Against All Odds", "description": "Score 5,000+ points with wind >25%", "type": "custom", "icon": "🌪️" },
+    { "id": "perfect_form", "name": "Perfect Form", "description": "Get 10 Perfect Launch bonuses", "type": "custom", "icon": "⭐" },
+    { "id": "sky_high", "name": "Sky High", "description": "Reach peak altitude of 100m", "type": "height", "value": 100, "icon": "☁️" },
+    { "id": "speed_racer", "name": "Speed Racer", "description": "Maintain 80% max speed for 10 seconds", "type": "custom", "icon": "🏁" },
+    { "id": "warming_up", "name": "Warming Up", "description": "Complete 10 throws", "type": "throws", "value": 10, "icon": "🎮" },
+    { "id": "dedicated", "name": "Dedicated Player", "description": "Complete 100 throws", "type": "throws", "value": 100, "icon": "🎯" },
+    { "id": "obsessed", "name": "Obsessed", "description": "Complete 1,000 throws", "type": "throws", "value": 1000, "icon": "🔥" },
+    { "id": "point_maker", "name": "Point Maker", "description": "Score 5,000 in one throw", "type": "score", "value": 5000, "icon": "💰" },
+    { "id": "high_roller", "name": "High Roller", "description": "Score 15,000 in one throw", "type": "score", "value": 15000, "icon": "💎" },
+    { "id": "score_legend", "name": "Score Legend", "description": "Score 30,000 in one throw", "type": "score", "value": 30000, "icon": "👑" }
+  ],
+  "surfaces": {
+    "grass": {
+      "elasticity": 0.6,
+      "friction": 0.98,
+      "color": "#7EC850"
+    },
+    "stone": {
+      "elasticity": 0.7,
+      "friction": 0.99,
+      "color": "#A8A8A8"
+    },
+    "mud": {
+      "elasticity": 0.3,
+      "friction": 0.90,
+      "color": "#8B7355"
+    },
+    "rubber": {
+      "elasticity": 0.9,
+      "friction": 0.98,
+      "color": "#FF6B6B"
+    },
+    "ice": {
+      "elasticity": 0.5,
+      "friction": 0.995,
+      "color": "#87CEEB"
+    }
+  }
+}

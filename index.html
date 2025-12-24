@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Gnome Throw - A physics-based casual browser game inspired by Google Doodle">
+    <meta name="theme-color" content="#FFD93D">
+
+    <!-- Security -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   script-src 'self';
+                   style-src 'self' 'unsafe-inline';
+                   img-src 'self' data:;
+                   font-src 'self';
+                   connect-src 'self';">
+
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+
+    <!-- Manifest for PWA -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <title>Gnome Throw - Simple Physics Game</title>
+</head>
+<body>
+    <!-- Screen Reader Announcements -->
+    <div id="sr-announcements" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <h1>GNOME THROW</h1>
+            <div class="loading-spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen" style="display: none;">
+        <div class="menu-container">
+            <h1 class="game-title">GNOME THROW</h1>
+            <div class="gnome-illustration" aria-hidden="true">🎯</div>
+
+            <button id="btn-quick-play" class="btn btn-primary btn-large">
+                QUICK PLAY
+            </button>
+
+            <div class="menu-buttons">
+                <button id="btn-upgrades" class="btn btn-secondary">
+                    UPGRADES
+                </button>
+                <button id="btn-achievements" class="btn btn-secondary">
+                    ACHIEVEMENTS
+                </button>
+            </div>
+
+            <div class="menu-buttons">
+                <button id="btn-settings" class="btn btn-tertiary">
+                    SETTINGS
+                </button>
+                <button id="btn-help" class="btn btn-tertiary">
+                    HELP
+                </button>
+            </div>
+
+            <div class="high-score-display">
+                <span>High Score: <strong id="menu-high-score">0</strong></span>
+                <span>Best: <strong id="menu-best-distance">0m</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen" style="display: none;">
+        <!-- HUD -->
+        <div class="hud">
+            <div class="hud-left">
+                <div id="wind-indicator" class="wind-indicator">
+                    Wind: <span id="wind-direction">→</span> <span id="wind-strength">0%</span>
+                </div>
+            </div>
+
+            <div class="hud-right">
+                <div class="score-display">
+                    SCORE<br>
+                    <strong id="current-score">0</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <main role="main" aria-label="Game canvas">
+            <canvas id="game-canvas" aria-live="polite" aria-atomic="true">
+                <p>Gnome Throw Game: Use controls to aim and throw. Your browser must support HTML5 Canvas to play.</p>
+            </canvas>
+        </main>
+
+        <!-- Launch Controls (Bottom Center) -->
+        <div class="launch-controls">
+            <div class="power-meter-container">
+                <label for="power-meter" class="sr-only">Power meter</label>
+                <div id="power-meter" class="power-meter" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                    <div id="power-fill" class="power-fill"></div>
+                </div>
+                <div id="power-text" class="power-text">Power: 0%</div>
+            </div>
+
+            <div class="angle-display">
+                <span id="angle-text">Angle: 45°</span>
+            </div>
+        </div>
+
+        <!-- Pause Menu (Hidden by default) -->
+        <div id="pause-menu" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h2>PAUSED</h2>
+                <button id="btn-resume" class="btn btn-primary">RESUME</button>
+                <button id="btn-restart" class="btn btn-secondary">RESTART</button>
+                <button id="btn-menu" class="btn btn-tertiary">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen" style="display: none;">
+        <div class="results-container">
+            <div id="new-record-banner" class="new-record-banner" style="display: none;">
+                <h2>★ NEW RECORD! ★</h2>
+            </div>
+
+            <div class="results-stats">
+                <h3>Distance: <span id="result-distance">0m</span></h3>
+                <h3>Score: <span id="result-score">0</span></h3>
+            </div>
+
+            <div id="bonuses-container" class="bonuses-container">
+                <h4>Bonuses:</h4>
+                <ul id="bonuses-list"></ul>
+            </div>
+
+            <div class="previous-best">
+                Previous Best: <span id="previous-best">0m</span>
+            </div>
+
+            <button id="btn-throw-again" class="btn btn-primary btn-large">
+                THROW AGAIN
+            </button>
+
+            <div class="results-buttons">
+                <button id="btn-share" class="btn btn-secondary">SHARE</button>
+                <button id="btn-results-menu" class="btn btn-tertiary">MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Overlay (First-time only) -->
+    <div id="tutorial-overlay" class="modal" style="display: none;">
+        <div class="modal-content tutorial-content">
+            <div id="tutorial-content">
+                <!-- Tutorial steps will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" id="settings-close" aria-label="Close settings">&times;</button>
+            <h2>SETTINGS</h2>
+
+            <div class="settings-section">
+                <h3>Audio</h3>
+                <label>
+                    Master Volume
+                    <input type="range" id="master-volume" min="0" max="100" value="100">
+                    <span id="master-volume-value">100%</span>
+                </label>
+                <label>
+                    Music Volume
+                    <input type="range" id="music-volume" min="0" max="100" value="70">
+                    <span id="music-volume-value">70%</span>
+                </label>
+                <label>
+                    SFX Volume
+                    <input type="range" id="sfx-volume" min="0" max="100" value="85">
+                    <span id="sfx-volume-value">85%</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="mute-all">
+                    Mute All
+                </label>
+            </div>
+
+            <div class="settings-section">
+                <h3>Controls</h3>
+                <label>
+                    Sensitivity
+                    <input type="range" id="sensitivity" min="50" max="200" value="100" step="10">
+                    <span id="sensitivity-value">1.0x</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="angle-snap">
+                    Angle Snap (5° increments)
+                </label>
+            </div>
+
+            <div class="settings-section">
+                <h3>Accessibility</h3>
+                <label>
+                    <input type="checkbox" id="colorblind-mode">
+                    Colorblind Mode
+                </label>
+                <label>
+                    <input type="checkbox" id="reduce-motion">
+                    Reduce Motion
+                </label>
+                <label>
+                    UI Scale
+                    <input type="range" id="ui-scale" min="100" max="200" value="100" step="25">
+                    <span id="ui-scale-value">100%</span>
+                </label>
+            </div>
+
+            <button id="settings-save" class="btn btn-primary">SAVE</button>
+        </div>
+    </div>
+
+    <!-- Upgrades Modal -->
+    <div id="upgrades-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" id="upgrades-close" aria-label="Close upgrades">&times;</button>
+            <h2>UPGRADES</h2>
+            <div class="player-points">
+                Available Points: <strong id="available-points">0</strong>
+            </div>
+            <div id="upgrades-list" class="upgrades-list">
+                <!-- Upgrades will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievements Modal -->
+    <div id="achievements-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" id="achievements-close" aria-label="Close achievements">&times;</button>
+            <h2>ACHIEVEMENTS</h2>
+            <div id="achievements-list" class="achievements-list">
+                <!-- Achievements will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" id="help-close" aria-label="Close help">&times;</button>
+            <h2>HOW TO PLAY</h2>
+            <div class="help-content">
+                <h3>Controls</h3>
+                <p><strong>Desktop:</strong> Click and drag to set power and angle. Release to throw.</p>
+                <p><strong>Mobile:</strong> Touch and drag to set power and angle. Release to throw.</p>
+
+                <h3>Goal</h3>
+                <p>Throw your gnome as far as possible! Distance = Points.</p>
+
+                <h3>Tips</h3>
+                <ul>
+                    <li>Try 45° angle for maximum distance</li>
+                    <li>Watch the wind indicator</li>
+                    <li>Earn bonuses for perfect launches and multi-bounces</li>
+                    <li>Unlock new characters and upgrades with your points</li>
+                </ul>
+
+                <h3>Keyboard Shortcuts (Desktop)</h3>
+                <ul>
+                    <li><kbd>Space</kbd> - Start throw</li>
+                    <li><kbd>↑/↓</kbd> - Adjust angle</li>
+                    <li><kbd>←/→</kbd> - Adjust power</li>
+                    <li><kbd>R</kbd> - Quick restart</li>
+                    <li><kbd>M</kbd> - Mute audio</li>
+                    <li><kbd>ESC</kbd> - Pause/Menu</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievement Notification Toast -->
+    <div id="achievement-toast" class="achievement-toast" style="display: none;">
+        <div class="achievement-content">
+            <h3>🏆 Achievement Unlocked!</h3>
+            <p id="achievement-name"></p>
+        </div>
+    </div>
+
+    <!-- JavaScript Modules -->
+    <script src="js/storage.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

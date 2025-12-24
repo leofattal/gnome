@@ -1,0 +1,379 @@
+/* ==========================================================================
+   Gnome Throw - Responsive Styles
+   ========================================================================== */
+
+/* Mobile First Approach - Base styles in main.css are mobile-optimized */
+
+/* ==========================================================================
+   Small Screens (Portrait Phones)
+   ========================================================================== */
+
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 2.5rem;
+    }
+
+    .gnome-illustration {
+        font-size: 4rem;
+    }
+
+    .menu-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .high-score-display {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .power-meter {
+        width: 250px;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: var(--spacing-lg);
+    }
+
+    .achievements-list {
+        grid-template-columns: 1fr;
+    }
+
+    .results-buttons {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================================================
+   Tablets (Portrait)
+   ========================================================================== */
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .game-title {
+        font-size: 3rem;
+    }
+
+    .power-meter {
+        width: 350px;
+    }
+
+    .achievements-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==========================================================================
+   Tablets (Landscape) and Small Desktops
+   ========================================================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .game-title {
+        font-size: 3.5rem;
+    }
+
+    .power-meter {
+        width: 400px;
+    }
+
+    .modal-content {
+        max-width: 700px;
+    }
+
+    .achievements-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #game-canvas {
+        cursor: crosshair;
+    }
+}
+
+/* ==========================================================================
+   Desktop (Large Screens)
+   ========================================================================== */
+
+@media (min-width: 1025px) {
+    .menu-container {
+        max-width: 600px;
+    }
+
+    .power-meter {
+        width: 400px;
+    }
+
+    .modal-content {
+        max-width: 800px;
+    }
+
+    .achievements-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Hover states are more prominent on desktop */
+    .btn:hover {
+        transform: translateY(-4px);
+    }
+
+    /* Show pointer cursor for clickable elements */
+    .btn, .modal-close {
+        cursor: pointer;
+    }
+}
+
+/* ==========================================================================
+   Ultra Wide Screens
+   ========================================================================== */
+
+@media (min-width: 1441px) {
+    .menu-container {
+        max-width: 700px;
+    }
+
+    .game-title {
+        font-size: 4rem;
+    }
+
+    .gnome-illustration {
+        font-size: 6rem;
+    }
+
+    .modal-content {
+        max-width: 900px;
+    }
+}
+
+/* ==========================================================================
+   Landscape Orientation (Mobile)
+   ========================================================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .game-title {
+        font-size: 2rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .gnome-illustration {
+        font-size: 3rem;
+        margin: var(--spacing-sm) 0;
+    }
+
+    .menu-buttons {
+        margin: var(--spacing-sm) 0;
+    }
+
+    .btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.9rem;
+    }
+
+    .btn-large {
+        padding: var(--spacing-md) var(--spacing-lg);
+        font-size: 1.2rem;
+    }
+
+    .hud {
+        padding: var(--spacing-sm);
+    }
+
+    .launch-controls {
+        bottom: var(--spacing-sm);
+    }
+
+    .power-meter {
+        width: 200px;
+        height: 20px;
+    }
+
+    .modal-content {
+        max-height: 90vh;
+        padding: var(--spacing-md);
+    }
+
+    .results-stats h3 {
+        font-size: 1.2rem;
+    }
+
+    .new-record-banner h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ==========================================================================
+   Touch Device Optimizations
+   ========================================================================== */
+
+@media (hover: none) and (pointer: coarse) {
+    /* Increase touch target sizes */
+    .btn {
+        min-height: 44px;
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+
+    .modal-close {
+        width: 44px;
+        height: 44px;
+        font-size: 2.5rem;
+    }
+
+    input[type="range"] {
+        height: 30px;
+    }
+
+    input[type="checkbox"] {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Remove hover effects on touch devices */
+    .btn:hover {
+        transform: none;
+        box-shadow: var(--shadow-md);
+    }
+
+    /* Add active state feedback */
+    .btn:active {
+        transform: scale(0.98);
+    }
+
+    /* Disable cursor changes */
+    #game-canvas {
+        cursor: default;
+    }
+}
+
+/* ==========================================================================
+   High DPI / Retina Displays
+   ========================================================================== */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Canvas will be handled in JS with device pixel ratio */
+    /* Ensure crisp text rendering */
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* ==========================================================================
+   Reduced Motion (Accessibility)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .gnome-illustration {
+        animation: none;
+    }
+
+    .loading-spinner {
+        animation: none;
+        border: 4px solid white;
+    }
+
+    .new-record-banner {
+        animation: none;
+    }
+
+    .achievement-toast {
+        animation: none;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* ==========================================================================
+   Dark Mode Support (Future Enhancement)
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    /* Keep the colorful game aesthetic even in dark mode */
+    /* This section is intentionally left mostly empty */
+    /* The game's playful design doesn't need a dark mode variant */
+
+    /* Only adjust modal backgrounds for better readability */
+    .modal {
+        background: rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-content {
+        background: #2a2a2a;
+        color: #f0f0f0;
+    }
+
+    .settings-section h3,
+    .help-content h3 {
+        color: var(--warm-yellow);
+    }
+}
+
+/* ==========================================================================
+   Print Styles (Hide everything - game is interactive only)
+   ========================================================================== */
+
+@media print {
+    body {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Safe Area Insets (iOS Notch Support)
+   ========================================================================== */
+
+@supports (padding: max(0px)) {
+    body {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+
+    .hud {
+        padding-top: max(var(--spacing-md), env(safe-area-inset-top));
+        padding-left: max(var(--spacing-md), env(safe-area-inset-left));
+        padding-right: max(var(--spacing-md), env(safe-area-inset-right));
+    }
+
+    .launch-controls {
+        padding-bottom: max(var(--spacing-lg), env(safe-area-inset-bottom));
+    }
+
+    .modal-content {
+        margin-top: env(safe-area-inset-top);
+        margin-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* ==========================================================================
+   Browser-Specific Fixes
+   ========================================================================== */
+
+/* Safari */
+@supports (-webkit-touch-callout: none) {
+    /* Fix for Safari's bounce scrolling */
+    body {
+        position: fixed;
+        overflow: hidden;
+    }
+
+    /* Fix for Safari's input zoom */
+    input[type="range"] {
+        font-size: 16px; /* Prevents zoom on focus */
+    }
+}
+
+/* Firefox */
+@-moz-document url-prefix() {
+    /* Firefox-specific fixes if needed */
+}
+
+/* Edge */
+@supports (-ms-ime-align: auto) {
+    /* Edge-specific fixes if needed */
+}
