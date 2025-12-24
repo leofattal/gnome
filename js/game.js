@@ -280,16 +280,20 @@ const Game = (function() {
     function render() {
         Renderer.clear();
         Renderer.drawBackground();
-        Renderer.drawTerrain(terrain);
 
         const dims = Renderer.getDimensions();
-        launcherPos.y = terrain.baseY;
 
         // Update terrain baseY in case canvas was resized
         const currentBaseY = dims.height * 0.7;
         if (terrain.baseY !== currentBaseY) {
             terrain.baseY = currentBaseY;
+            console.log('Terrain baseY updated to:', terrain.baseY, 'from dims:', dims);
         }
+
+        Renderer.drawTerrain(terrain);
+
+        // Set launcher position AFTER updating terrain
+        launcherPos.y = terrain.baseY;
 
         console.log('Game state:', gameState, 'Launcher pos:', launcherPos, 'Terrain baseY:', terrain.baseY);
 
