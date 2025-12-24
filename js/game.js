@@ -119,8 +119,17 @@ const Game = (function() {
      */
     function startGame() {
         UI.showScreen('game');
-        resetThrow();
-        gameLoop();
+
+        // Wait a frame for the screen to render and canvas to resize
+        requestAnimationFrame(() => {
+            // Recalculate terrain after canvas is properly sized
+            const dims = Renderer.getDimensions();
+            terrain.baseY = dims.height * 0.7;
+            console.log('Terrain recalculated:', terrain.baseY, 'Canvas dims:', dims);
+
+            resetThrow();
+            gameLoop();
+        });
     }
 
     /**
@@ -276,7 +285,13 @@ const Game = (function() {
         const dims = Renderer.getDimensions();
         launcherPos.y = terrain.baseY;
 
-        console.log('Game state:', gameState, 'Launcher pos:', launcherPos);
+        // Update terrain baseY in case canvas was resized
+        const currentBaseY = dims.height * 0.7;
+        if (terrain.baseY !== currentBaseY) {
+            terrain.baseY = currentBaseY;
+        }
+
+        console.log('Game state:', gameState, 'Launcher pos:', launcherPos, 'Terrain baseY:', terrain.baseY);
 
         if (gameState === 'aiming') {
             // Draw launcher
